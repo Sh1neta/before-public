@@ -1,0 +1,8 @@
+{
+  "name": "before-public",
+  "version": "0.1.0",
+  "description": "Three checks before a project goes public: no secrets or private data, the README works in a fresh copy, every claim is true.",
+  "author": { "name": "Sh1neta" },
+  "license": "MIT",
+  "keywords": ["publish", "secrets", "privacy", "open-source", "checklist"]
+}
