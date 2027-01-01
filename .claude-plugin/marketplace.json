@@ -1,0 +1,14 @@
+{
+  "name": "before-public",
+  "description": "One plugin: before-public, three checks before a project goes public.",
+  "owner": { "name": "Sh1neta" },
+  "plugins": [
+    {
+      "name": "before-public",
+      "source": "./",
+      "description": "Three checks before a project goes public: no secrets or private data, the README works in a fresh copy, every claim is true.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
