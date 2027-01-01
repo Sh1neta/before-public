@@ -19,8 +19,9 @@ function project(t, files, mail = 'jo@users.noreply.github.com') {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const git = (...args) => assert.equal(spawnSync('git', args, { cwd: root }).status, 0, args.join(' '));
   const write = (more) => { for (const [name, text] of Object.entries(more)) { mkdirSync(dirname(join(root, name)), { recursive: true }); writeFileSync(join(root, name), text); } };
-  const commit = (message = 'x') => { git('add', '-A'); git('-c', 'user.name=Jo', '-c', `user.email=${mail}`, '-c', 'commit.gpgsign=false', 'commit', '-q', '--allow-empty', '-m', message); };
+  const commit = (message = 'x') => { git('add', '-A'); git('commit', '-q', '--allow-empty', '-m', message); };
   git('init', '-q');
+  for (const [key, value] of [['user.name', 'Jo'], ['user.email', mail], ['commit.gpgsign', 'false'], ['tag.gpgsign', 'false']]) git('config', key, value);
   write(files);
   const run = (cwd = root) => spawnSync(process.execPath, [SCRIPT], { cwd, encoding: 'utf8' });
   return { root, git, write, commit, run };
